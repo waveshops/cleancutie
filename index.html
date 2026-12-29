@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-59X9DMSX"></script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLEANCUTIE — Curated Clean Beauty, Eco-Home &amp; Natural Pets</title>
+  <meta name="description" content="CleanCutie is a multi-brand retail storefront curating clean beauty, eco-friendly home care, and natural pet goods." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FCFBF9',
+            sand: '#EFE9E1',
+            sandDeep: '#E5DDD2',
+            espresso: '#231815',
+            espressoHover: '#3A2924',
+            taupe: '#6E6259',
+            oat: '#E2D9CE',
+            blush: '#F6F1EB',
+          },
+          fontFamily: {
+            display: ['Jost', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            sans: ['DM Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          letterSpacing: {
+            micro: '0.16em',
+            brand: '0.28em',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+      color: #231815;
+      background-color: #FCFBF9;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE9E1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9BEB1;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso antialiased overflow-x-hidden">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59X9DMSX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- 1. Top Announcement Bar (OUAI warm espresso bar) -->
+  <div class="w-full bg-espresso text-ivory text-center py-2.5 px-4">
+    <p class="font-display text-[10px] sm:text-[11px] uppercase tracking-micro font-normal">
+      Curated Clean Beauty, Eco-Home &amp; Natural Pets &bull; Free US Shipping on Orders $45+
+    </p>
+  </div>
+
+  <!-- 2. Sticky Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-espresso/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between relative">
+      <!-- Left Nav Links -->
+      <nav class="hidden md:flex items-center space-x-7">
+        <a href="#shop" class="font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium">Shop All</a>
+        <a href="#shop" onclick="setCategory('Clean Beauty')" class="font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium">Beauty</a>
+        <a href="#shop" onclick="setCategory('Eco-Home')" class="font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium">Home</a>
+        <a href="#shop" onclick="setCategory('Natural Pets')" class="font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium">Pets</a>
+        <a href="#about" class="font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium">About</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" aria-label="Open menu" class="md:hidden text-espresso p-2 -ml-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M3 7h18M3 12h18M3 17h18" />
+        </svg>
+      </button>
+
+      <!-- Centered Brand Wordmark -->
+      <a href="#" class="font-display text-base sm:text-lg font-medium uppercase tracking-brand text-espresso absolute left-1/2 -translate-x-1/2">
+        CLEANCUTIE
+      </a>
+
+      <!-- Right Actions -->
+      <div class="flex items-center space-x-6">
+        <a href="#brands" class="hidden sm:inline-block font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium">
+          Brands
+        </a>
+        <button
+          id="openBagBtn"
+          class="font-display text-[11px] uppercase tracking-micro text-espresso hover:text-taupe transition-colors font-medium py-2"
+        >
+          CART (<span id="bagCount">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-oat bg-ivory px-4 py-4 space-y-3">
+      <a href="#shop" onclick="setCategory('All')" class="block font-display text-[11px] uppercase tracking-micro text-espresso py-1 mobile-nav-link">Shop All</a>
+      <a href="#shop" onclick="setCategory('Clean Beauty')" class="block font-display text-[11px] uppercase tracking-micro text-espresso py-1 mobile-nav-link">Beauty</a>
+      <a href="#shop" onclick="setCategory('Eco-Home')" class="block font-display text-[11px] uppercase tracking-micro text-espresso py-1 mobile-nav-link">Home</a>
+      <a href="#shop" onclick="setCategory('Natural Pets')" class="block font-display text-[11px] uppercase tracking-micro text-espresso py-1 mobile-nav-link">Pets</a>
+      <a href="#brands" class="block font-display text-[11px] uppercase tracking-micro text-espresso py-1 mobile-nav-link">Brands</a>
+      <a href="#about" class="block font-display text-[11px] uppercase tracking-micro text-espresso py-1 mobile-nav-link">About</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Editorial Two-Column Split Hero (OUAI warm studio aesthetic) -->
+    <section class="w-full border-b border-oat">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[540px] lg:min-h-[620px]">
+        <!-- Left Warm Sand Studio Showcase -->
+        <div class="bg-sand flex items-center justify-center p-10 sm:p-16 border-b lg:border-b-0 lg:border-r border-oat relative overflow-hidden">
+          <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 35% 30%, rgba(255,252,247,0.65) 0%, rgba(239,233,225,0) 68%);"></div>
+          <div class="relative w-full max-w-sm text-center">
+            <!-- OUAI-inspired Frosted Apothecary Studio Composition -->
+            <svg viewBox="0 0 320 340" class="w-64 sm:w-72 h-auto mx-auto mb-4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="frostedBottle" x1="88" y1="100" x2="232" y2="290" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FBF8F3" />
+                  <stop offset="55%" stop-color="#EDE6DA" />
+                  <stop offset="100%" stop-color="#D9CEBE" />
+                </linearGradient>
+                <linearGradient id="jarGrad" x1="205" y1="210" x2="285" y2="295" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F7F2EA" />
+                  <stop offset="100%" stop-color="#DFD4C4" />
+                </linearGradient>
+              </defs>
+              <!-- Soft warm floor shadow -->
+              <ellipse cx="152" cy="296" rx="92" ry="12" fill="#D4C9BA" opacity="0.6" />
+              <ellipse cx="242" cy="296" rx="44" ry="8" fill="#D4C9BA" opacity="0.55" />
+
+              <!-- Tall Frosted Matte Pump Bottle (OUAI Hand Wash silhouette) -->
+              <rect x="92" y="108" width="112" height="184" rx="14" fill="url(#frostedBottle)" stroke="#D7CBB9" stroke-width="1" />
+              <!-- Subtle vertical studio highlight -->
+              <rect x="104" y="118" width="14" height="164" rx="7" fill="#FFFFFF" opacity="0.38" />
+              <!-- Bottle Collar & White Pump -->
+              <rect x="132" y="84" width="32" height="24" rx="3" fill="#F8F5F0" stroke="#DDD3C5" stroke-width="1" />
+              <rect x="142" y="68" width="12" height="16" fill="#F3EFE8" stroke="#DDD3C5" stroke-width="0.8" />
+              <path d="M132 60C132 55 136 52 142 52H186C191 52 195 55 196 59L198 63H156V68H140V63H132V60Z" fill="#FAF7F2" stroke="#DDD3C5" stroke-width="1" />
+              <!-- Crisp Minimalist Label Typography directly on bottle -->
+              <text x="148" y="168" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="500" letter-spacing="3.5" fill="#231815">CLEANCUTIE</text>
+              <text x="148" y="232" text-anchor="middle" font-family="Jost, sans-serif" font-size="7.5" letter-spacing="2" fill="#231815">THE DAILY EDIT</text>
+              <text x="148" y="246" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="6.5" letter-spacing="1.4" fill="#6E6259">BEAUTY &bull; HOME &bull; PETS</text>
+              <text x="148" y="266" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1" fill="#6E6259">CURATED MULTI-BRAND</text>
+
+              <!-- Companion Small Matte Jar -->
+              <rect x="208" y="220" width="68" height="72" rx="10" fill="url(#jarGrad)" stroke="#D4C7B5" stroke-width="1" />
+              <rect x="212" y="206" width="60" height="16" rx="4" fill="#231815" />
+              <text x="242" y="256" text-anchor="middle" font-family="Jost, sans-serif" font-size="6.5" font-weight="500" letter-spacing="1.6" fill="#231815">CLEAN</text>
+              <text x="242" y="268" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5.5" letter-spacing="1" fill="#6E6259">EDIT NO. 01</text>
+            </svg>
+            <p class="font-display text-[10px] uppercase tracking-brand text-espresso font-medium">
+              Volume 01 &bull; Clean Beauty, Eco-Home &amp; Natural Pets
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Copy Column (OUAI PDP-style clarity & pill CTA) -->
+        <div class="flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-16 lg:py-20 bg-ivory">
+          <p class="font-display text-[10px] uppercase tracking-micro text-taupe mb-4">
+            Home &nbsp;/&nbsp; Multi-Brand Edit &nbsp;/&nbsp; Volume 01
+          </p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-normal uppercase tracking-[0.06em] leading-[1.15] text-espresso mb-5">
+            Clean Essentials,<br />Curated With Care.
+          </h1>
+          <p class="text-sm sm:text-base text-taupe font-light leading-relaxed max-w-md mb-8">
+            A modern multi-brand retail storefront bringing together clean beauty, eco-friendly home care, and natural pet goods—vetted for simple, non-toxic ingredients.
+          </p>
+
+          <!-- Pill CTA Row -->
+          <div class="flex flex-wrap items-center gap-3 mb-10">
+            <a
+              href="#shop"
+              class="inline-flex items-center justify-center rounded-full bg-espresso text-ivory font-display text-[11px] uppercase tracking-micro font-medium px-9 py-4 hover:bg-espressoHover transition-colors"
+            >
+              Shop The Edit
+            </a>
+            <a
+              href="#brands"
+              class="inline-flex items-center justify-center rounded-full border border-espresso/30 text-espresso font-display text-[11px] uppercase tracking-micro font-medium px-7 py-4 hover:border-espresso transition-colors"
+            >
+              Our Brands
+            </a>
+          </div>
+
+          <!-- OUAI-style Perks Strip -->
+          <div class="grid grid-cols-2 gap-4 pt-6 border-t border-oat max-w-md">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-espresso mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p class="text-xs text-taupe leading-snug">Paraben-free, cruelty-free &amp; non-toxic standards</p>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-espresso mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8" />
+              </svg>
+              <p class="text-xs text-taupe leading-snug">Free US shipping on orders $45+</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Product Grid ("THE EDIT") -->
+    <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-8 py-20 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-oat pb-6 mb-10 gap-5">
+        <div>
+          <p class="font-display text-[10px] uppercase tracking-micro text-taupe mb-2">Shop Curated Goods</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-normal uppercase tracking-[0.08em] text-espresso">The Edit</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="All" onclick="setCategory('All')" class="cat-pill rounded-full px-4 py-1.5 font-display text-[10px] uppercase tracking-micro transition-colors bg-espresso text-ivory">All (5)</button>
+          <button type="button" data-cat="Clean Beauty" onclick="setCategory('Clean Beauty')" class="cat-pill rounded-full px-4 py-1.5 font-display text-[10px] uppercase tracking-micro transition-colors border border-oat text-espresso hover:border-espresso">Clean Beauty</button>
+          <button type="button" data-cat="Eco-Home" onclick="setCategory('Eco-Home')" class="cat-pill rounded-full px-4 py-1.5 font-display text-[10px] uppercase tracking-micro transition-colors border border-oat text-espresso hover:border-espresso">Bath &amp; Eco-Home</button>
+          <button type="button" data-cat="Natural Pets" onclick="setCategory('Natural Pets')" class="cat-pill rounded-full px-4 py-1.5 font-display text-[10px] uppercase tracking-micro transition-colors border border-oat text-espresso hover:border-espresso">Natural Pets</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+        <!-- Rendered dynamically via JavaScript below -->
+      </div>
+    </section>
+
+    <!-- 5. Brand Values & Curated Makers Strip -->
+    <section id="brands" class="w-full border-t border-b border-oat bg-sand/70">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-oat">
+        <div class="px-8 py-12 text-center">
+          <p class="font-display text-[11px] uppercase tracking-micro font-medium text-espresso mb-2.5">Multi-Brand Curation</p>
+          <p class="text-xs text-taupe font-light leading-relaxed max-w-xs mx-auto">
+            Directly sourced from independent makers including Portland Bee Balm, Bella &amp; Bear, Bark Bistro, Eco Company, and Brooklyn Made Natural.
+          </p>
+        </div>
+        <div class="px-8 py-12 text-center">
+          <p class="font-display text-[11px] uppercase tracking-micro font-medium text-espresso mb-2.5">Clean &amp; Non-Toxic Standards</p>
+          <p class="text-xs text-taupe font-light leading-relaxed max-w-xs mx-auto">
+            Every beauty, home, and pet product is vetted for transparent, plant-based, everyday-safe ingredients.
+          </p>
+        </div>
+        <div class="px-8 py-12 text-center">
+          <p class="font-display text-[11px] uppercase tracking-micro font-medium text-espresso mb-2.5">Fast US Fulfillment</p>
+          <p class="text-xs text-taupe font-light leading-relaxed max-w-xs mx-auto">
+            Packed with care and dispatched directly from the US. Complimentary shipping on all orders $45+.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. About Editorial Section -->
+    <section id="about" class="max-w-3xl mx-auto px-6 sm:px-8 py-20 lg:py-28 text-center">
+      <p class="font-display text-[10px] uppercase tracking-micro text-taupe mb-4">About CleanCutie</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-normal uppercase tracking-[0.06em] text-espresso mb-6">
+        Better everyday essentials under one minimalist roof.
+      </h2>
+      <p class="text-sm sm:text-base text-taupe font-light leading-relaxed">
+        CleanCutie is an independent online multi-brand retailer curating clean beauty products, eco-friendly home and cleaning goods, and natural pet products directly to consumers. Operated by Little Wave Studios LLC, we partner with emerging and trusted natural-product makers to make conscious daily living effortless.
+      </p>
+    </section>
+  </main>
+
+  <!-- 7. Minimalist Footer -->
+  <footer class="border-t border-oat bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-oat">
+        <!-- Brand Column -->
+        <div class="md:col-span-4">
+          <p class="font-display text-sm font-medium uppercase tracking-brand text-espresso mb-4">CLEANCUTIE</p>
+          <p class="text-xs text-taupe font-light leading-relaxed max-w-xs">
+            Curated clean beauty, eco-friendly home care, and natural pet goods—all in one modern storefront.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-4">
+          <p class="font-display text-[10px] uppercase tracking-micro text-espresso font-medium mb-4">Explore</p>
+          <ul class="space-y-2.5 text-xs text-taupe font-light">
+            <li><a href="#shop" class="hover:text-espresso transition-colors">Shop The Edit</a></li>
+            <li><a href="#brands" class="hover:text-espresso transition-colors">Our Brands</a></li>
+            <li><a href="#about" class="hover:text-espresso transition-colors">About</a></li>
+            <li><button type="button" onclick="openInfoModal('Shipping & Returns', 'Standard US shipping is a flat $5.00 rate, or FREE on orders $45+. Unopened items in original condition may be returned within 30 days of delivery.')" class="hover:text-espresso transition-colors">Shipping &amp; Returns</button></li>
+            <li><button type="button" onclick="openInfoModal('Contact Us', 'Questions about an order or brand partnership? Reach our team at hello@cleancutie.com. Operated by Little Wave Studios LLC.')" class="hover:text-espresso transition-colors">Contact</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div class="md:col-span-4">
+          <p class="font-display text-[10px] uppercase tracking-micro text-espresso font-medium mb-4">Stay Updated</p>
+          <p class="text-xs text-taupe font-light mb-4">
+            Receive restock alerts and new clean-brand launches.
+          </p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input
+              type="email"
+              required
+              placeholder="EMAIL ADDRESS"
+              class="w-full rounded-full bg-white border border-oat px-4 py-3 text-[11px] tracking-wider placeholder:text-taupe/70 focus:outline-none focus:border-espresso"
+            />
+            <button
+              type="submit"
+              class="rounded-full bg-espresso text-ivory font-display text-[10px] uppercase tracking-micro px-6 py-3 hover:bg-espressoHover transition-colors whitespace-nowrap"
+            >
+              Join
+            </button>
+          </form>
+          <p id="newsletterMsg" class="text-[11px] text-espresso mt-2 hidden">Thank you for subscribing.</p>
+        </div>
+      </div>
+
+      <div class="pt-8 text-center sm:text-left">
+        <p class="text-[11px] text-taupe font-light">
+          &copy; 2026 CleanCutie.com, a retail storefront operated by Little Wave Studios LLC. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. OUAI-Style Product Quick View / Detail Modal -->
+  <div id="productModal" class="fixed inset-0 bg-espresso/45 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
+    <div class="bg-ivory w-full max-w-3xl border border-oat relative max-h-[92vh] overflow-y-auto shadow-xl">
+      <button onclick="closeProductModal()" aria-label="Close product details" class="absolute top-4 right-5 z-10 text-taupe hover:text-espresso text-2xl leading-none">&times;</button>
+      <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Slide-Out Shopping Bag Drawer -->
+  <div id="bagBackdrop" class="fixed inset-0 bg-espresso/40 z-50 hidden transition-opacity" onclick="closeBag()"></div>
+  <aside
+    id="bagDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-oat"
+    aria-label="Shopping Bag"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-6 py-5 border-b border-oat">
+      <h3 class="font-display text-xs uppercase tracking-micro font-medium text-espresso">
+        Your Cart (<span id="drawerBagCount">0</span>)
+      </h3>
+      <button onclick="closeBag()" aria-label="Close cart" class="font-display text-[11px] uppercase tracking-micro text-taupe hover:text-espresso p-1">
+        Close &times;
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    <div class="px-6 py-3.5 bg-sand border-b border-oat">
+      <p id="shippingText" class="font-display text-[10px] uppercase tracking-micro text-espresso mb-2 text-center">
+        Add $45.00 more for free US shipping
+      </p>
+      <div class="w-full h-1 bg-oat rounded-full overflow-hidden">
+        <div id="shippingBar" class="h-full bg-espresso rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="bagItems" class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-6 py-6 border-t border-oat bg-ivory">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-display text-xs uppercase tracking-micro text-taupe">Subtotal</span>
+        <span id="bagSubtotal" class="text-sm font-medium text-espresso">$0.00</span>
+      </div>
+      <p class="text-[11px] text-taupe font-light mb-5">
+        Shipping &amp; taxes calculated at checkout.
+      </p>
+      <button
+        id="checkoutBtn"
+        onclick="handleCheckout()"
+        class="w-full rounded-full bg-espresso text-ivory font-display text-[11px] uppercase tracking-micro font-medium py-4 hover:bg-espressoHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        disabled
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- 10. Notify Me Modal (for Coming Soon items) -->
+  <div id="notifyModal" class="fixed inset-0 bg-espresso/45 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeNotifyModal()">
+    <div class="bg-ivory w-full max-w-md border border-oat p-8 relative">
+      <button onclick="closeNotifyModal()" aria-label="Close modal" class="absolute top-4 right-5 text-taupe hover:text-espresso text-xl">&times;</button>
+      <p class="font-display text-[10px] uppercase tracking-micro text-taupe mb-2">Coming Soon</p>
+      <h3 id="notifyProductTitle" class="font-display text-lg uppercase tracking-[0.05em] font-medium text-espresso mb-2">Product Title</h3>
+      <p class="text-xs text-taupe font-light leading-relaxed mb-6">
+        Enter your email below and we will notify you as soon as this item arrives in stock and is ready to ship.
+      </p>
+      <form id="notifyForm" class="space-y-4">
+        <input
+          type="email"
+          id="notifyEmail"
+          required
+          placeholder="EMAIL ADDRESS"
+          class="w-full rounded-full bg-white border border-oat px-4 py-3 text-xs tracking-wider focus:outline-none focus:border-espresso"
+        />
+        <button
+          type="submit"
+          class="w-full rounded-full bg-espresso text-ivory font-display text-[11px] uppercase tracking-micro font-medium py-3.5 hover:bg-espressoHover transition-colors"
+        >
+          Notify Me
+        </button>
+      </form>
+      <p id="notifySuccess" class="text-xs text-espresso mt-4 hidden text-center">
+        You are on the list! We will email you on launch day.
+      </p>
+    </div>
+  </div>
+
+  <!-- 11. Checkout Summary / Stripe Payment Links Modal -->
+  <div id="checkoutModal" class="fixed inset-0 bg-espresso/45 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="bg-ivory w-full max-w-lg border border-oat p-8 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" aria-label="Close modal" class="absolute top-4 right-5 text-taupe hover:text-espresso text-xl">&times;</button>
+      <p class="font-display text-[10px] uppercase tracking-micro text-taupe mb-2">Order Summary</p>
+      <h3 class="font-display text-xl uppercase tracking-[0.06em] font-normal text-espresso mb-6">Checkout</h3>
+
+      <div id="checkoutSummaryItems" class="space-y-3 border-t border-b border-oat py-4 mb-6 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="space-y-2 text-xs mb-6">
+        <div class="flex justify-between">
+          <span class="text-taupe">Subtotal</span>
+          <span id="checkoutSubtotal">$0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-taupe">Shipping</span>
+          <span id="checkoutShipping">$5.00</span>
+        </div>
+        <div class="flex justify-between font-medium text-sm pt-2 border-t border-oat">
+          <span>Total</span>
+          <span id="checkoutTotal">$0.00</span>
+        </div>
+      </div>
+
+      <div id="checkoutPaymentBox" class="bg-sand border border-oat p-4 mb-6">
+        <!-- Populated dynamically based on whether Stripe Payment Links are configured -->
+      </div>
+
+      <button
+        onclick="closeCheckoutModal()"
+        class="w-full rounded-full border border-espresso text-espresso font-display text-[11px] uppercase tracking-micro font-medium py-3.5 hover:bg-espresso hover:text-ivory transition-colors"
+      >
+        Return to Storefront
+      </button>
+    </div>
+  </div>
+
+  <!-- 12. General Info Modal (Shipping / Contact) -->
+  <div id="infoModal" class="fixed inset-0 bg-espresso/45 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeInfoModal()">
+    <div class="bg-ivory w-full max-w-md border border-oat p-8 relative">
+      <button onclick="closeInfoModal()" aria-label="Close modal" class="absolute top-4 right-5 text-taupe hover:text-espresso text-xl">&times;</button>
+      <h3 id="infoModalTitle" class="font-display text-sm uppercase tracking-micro font-medium text-espresso mb-3"></h3>
+      <p id="infoModalBody" class="text-xs text-taupe font-light leading-relaxed mb-6"></p>
+      <button onclick="closeInfoModal()" class="w-full rounded-full bg-espresso text-ivory font-display text-[10px] uppercase tracking-micro py-3 hover:bg-espressoHover transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CHECKOUT CONFIGURATION (Static Hosting — $0/mo on GitHub Pages)
+    // =========================================================================
+    // Fastest setup: Create 3 products in your Stripe Dashboard -> Payment Links,
+    // and paste each URL below. Checkout will automatically redirect customers
+    // to live Stripe Checkout (cards, Apple Pay, shipping address, tax).
+    const CHECKOUT_CONFIG = {
+      stripePaymentLinks: {
+        'pbb-3pack': '',          // e.g. 'https://buy.stripe.com/...'
+        'bb-goddess-scrub': '',   // e.g. 'https://buy.stripe.com/...'
+        'bark-pumpkin-pouch': '', // e.g. 'https://buy.stripe.com/...'
+      },
+      // Optional: For a single multi-item checkout across brands, add your
+      // Snipcart Public API Key here and include the Snipcart script.
+      snipcartApiKey: '',
+    };
+
+    // =========================================================================
+    // CURATED PRODUCT CATALOG (3 Active + 2 Coming Soon)
+    // =========================================================================
+    const products = [
+      {
+        id: 'pbb-3pack',
+        brand: 'PORTLAND BEE BALM',
+        title: 'Assorted Beeswax Lip Balm 3-Pack',
+        subtitle: 'Lavender, Yuzu Citrus & Unscented',
+        category: 'Clean Beauty',
+        filterGroup: 'Clean Beauty',
+        price: 9.99,
+        rating: '4.9',
+        reviews: 272,
+        status: 'active',
+        description: 'Handcrafted Pacific Northwest beeswax lip balms with organic extra virgin coconut oil and olive oil for lasting, clean hydration.',
+        howToUse: 'Glide smoothly onto lips anytime they feel dry. Keep one at your desk, one in your bag, and one on your nightstand.',
+        ingredients: 'Local Pacific Northwest beeswax, organic cold-pressed extra virgin coconut oil, organic California extra virgin olive oil, pure essential oils (Lavender & Yuzu varieties). Paraben-free, gluten-free, cruelty-free.',
+        notes: 'Lavender • Yuzu Citrus • Pure Unscented',
+        svgType: 'balm-trio',
+        accentLabel: '3-PACK'
+      },
+      {
+        id: 'bb-goddess-scrub',
+        brand: 'BELLA & BEAR',
+        title: 'Goddess Sugar Scrub',
+        subtitle: '3-in-1 Body Scrub, Wash & Moisturizer (6.7 oz)',
+        category: 'Bath & Home',
+        filterGroup: 'Eco-Home',
+        price: 13.00,
+        rating: '4.9',
+        reviews: 484,
+        status: 'active',
+        description: 'A whipped 3-in-1 vegan formula with fine sugar crystals that gently exfoliates, lathers into a creamy wash, and leaves skin velvety soft.',
+        howToUse: 'Massage onto damp skin in circular motions, focusing on elbows, knees, and dry spots. Rinse thoroughly for clean, hydrated skin.',
+        ingredients: 'Fine sucrose crystals, plant-derived gentle cleansers, hydrating botanical emollients, mango, pineapple & coconut fragrance. 100% vegan and cruelty-free.',
+        notes: 'Mango • Pineapple • Creamy Coconut',
+        svgType: 'scrub-jar',
+        accentLabel: 'GODDESS'
+      },
+      {
+        id: 'bark-pumpkin-pouch',
+        brand: 'BARK BISTRO',
+        title: 'Buddy Budder Squeeze Pouch',
+        subtitle: 'Pumpkin Pup Natural Dog Peanut Butter (4 oz)',
+        category: 'Natural Pets',
+        filterGroup: 'Natural Pets',
+        price: 6.99,
+        rating: '5.0',
+        reviews: 262,
+        status: 'active',
+        description: 'Xylitol-free, all-natural dog peanut butter blended with real pumpkin, cinnamon, and honey in a mess-free grab-and-go squeeze pouch.',
+        howToUse: 'Squeeze directly as a training reward, spread onto a LickiMat, or fill enrichment toys for happy, healthy pups of all sizes.',
+        ingredients: 'Unsalted roasted peanuts, pumpkin, cinnamon, honey. No xylitol, no palm oil, no hydrogenated oils, no added sugar or salt. Made in the USA.',
+        notes: 'Peanuts • Pumpkin • Cinnamon • Honey',
+        svgType: 'pouch',
+        accentLabel: 'PUMPKIN PUP'
+      },
+      {
+        id: 'eco-citrus-pods',
+        brand: 'ECO COMPANY',
+        title: 'Citrus Dishwasher Pods',
+        subtitle: 'Concentrated Plant-Based Refill Bucket (60 ct)',
+        category: 'Eco-Home',
+        filterGroup: 'Eco-Home',
+        price: 33.35,
+        rating: '5.0',
+        reviews: 14,
+        status: 'coming_soon',
+        description: 'Biodegradable, plant-based dishwasher pods scented with 100% natural citrus essential oils that cut grease without phosphates or chlorine.',
+        howToUse: 'Place one pod directly into your dishwasher detergent dispenser cup and run a hot wash cycle. Septic-safe and cruelty-free.',
+        ingredients: 'Sodium carbonate, citric acid, sodium carbonate peroxide, plant-derived surfactants, protease enzyme, natural citrus essential oils. Phosphate-free & chlorine-free.',
+        notes: 'Fresh Citrus Essential Oils',
+        svgType: 'pods-bucket',
+        accentLabel: '60 PODS'
+      },
+      {
+        id: 'bmn-peppermint',
+        brand: 'BROOKLYN MADE NATURAL',
+        title: 'Organic Peppermint Lip Balm',
+        subtitle: 'Biodegradable Cardboard Push-Up Tube (0.3 oz)',
+        category: 'Clean Beauty',
+        filterGroup: 'Clean Beauty',
+        price: 8.00,
+        rating: '4.9',
+        reviews: 221,
+        status: 'coming_soon',
+        description: 'Zero-waste organic lip balm in a compostable cardboard push-up tube—three times the size of a standard balm with cooling peppermint.',
+        howToUse: 'Gently push up from the bottom of the paper tube and apply to lips as needed for crisp, botanical hydration.',
+        ingredients: 'Organic coconut oil, organic beeswax, organic shea butter, organic sunflower oil, organic peppermint essential oil. 100% natural, organic & biodegradable.',
+        notes: 'Organic Peppermint • Shea Butter',
+        svgType: 'pushup-tube',
+        accentLabel: 'PEPPERMINT'
+      }
+    ];
+
+    // =========================================================================
+    // OUAI-INSPIRED WARM FROSTED STUDIO SVG PRODUCT ILLUSTRATIONS
+    // =========================================================================
+    function renderProductSVG(product) {
+      if (product.svgType === 'balm-trio') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full max-w-[215px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="206" rx="72" ry="7" fill="#D6CBB9" opacity="0.7" />
+            <!-- Left Tube (Lavender) -->
+            <rect x="46" y="70" width="38" height="18" rx="2" fill="#231815" />
+            <rect x="44" y="88" width="42" height="112" rx="4" fill="#F8F4EE" stroke="#D7CBB9" stroke-width="1" />
+            <text x="65" y="138" text-anchor="middle" font-family="Jost, sans-serif" font-size="5" letter-spacing="1.2" fill="#231815">LAVENDER</text>
+            <line x1="55" y1="148" x2="75" y2="148" stroke="#231815" stroke-width="0.6" />
+            <!-- Right Tube (Unscented) -->
+            <rect x="156" y="70" width="38" height="18" rx="2" fill="#231815" />
+            <rect x="154" y="88" width="42" height="112" rx="4" fill="#F2ECE2" stroke="#D7CBB9" stroke-width="1" />
+            <text x="175" y="138" text-anchor="middle" font-family="Jost, sans-serif" font-size="5" letter-spacing="1.2" fill="#231815">UNSCENTED</text>
+            <line x1="165" y1="148" x2="185" y2="148" stroke="#231815" stroke-width="0.6" />
+            <!-- Center Hero Tube (Yuzu) -->
+            <rect x="98" y="54" width="44" height="20" rx="2" fill="#231815" />
+            <rect x="95" y="74" width="50" height="128" rx="5" fill="#FCFBF8" stroke="#CFC2AE" stroke-width="1.1" />
+            <text x="120" y="106" text-anchor="middle" font-family="Jost, sans-serif" font-size="5.2" letter-spacing="1.3" fill="#6E6259">PORTLAND BEE</text>
+            <text x="120" y="128" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.8" fill="#231815">3-PACK</text>
+            <line x1="106" y1="139" x2="134" y2="139" stroke="#231815" stroke-width="0.7" />
+            <text x="120" y="154" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5.2" letter-spacing="1" fill="#6E6259">BEESWAX BALM</text>
+            <text x="120" y="182" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="4.6" letter-spacing="0.8" fill="#6E6259">3 &times; 0.15 OZ</text>
+          </svg>
+        `;
+      }
+      if (product.svgType === 'scrub-jar') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full max-w-[215px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="204" rx="68" ry="8" fill="#D6CBB9" opacity="0.7" />
+            <!-- Matte Espresso Lid -->
+            <rect x="66" y="72" width="108" height="24" rx="5" fill="#231815" />
+            <!-- Wide Frosted Cream Apothecary Jar -->
+            <rect x="60" y="96" width="120" height="104" rx="14" fill="#FAF6F0" stroke="#D2C5B3" stroke-width="1.1" />
+            <rect x="70" y="104" width="12" height="88" rx="6" fill="#FFFFFF" opacity="0.45" />
+            <text x="120" y="128" text-anchor="middle" font-family="Jost, sans-serif" font-size="6.5" letter-spacing="1.8" fill="#6E6259">BELLA &amp; BEAR</text>
+            <text x="120" y="149" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" font-weight="500" letter-spacing="2.2" fill="#231815">GODDESS</text>
+            <line x1="96" y1="159" x2="144" y2="159" stroke="#231815" stroke-width="0.7" />
+            <text x="120" y="173" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5.5" letter-spacing="1.1" fill="#6E6259">SUGAR BODY SCRUB</text>
+            <text x="120" y="186" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="4.8" letter-spacing="0.9" fill="#6E6259">6.7 OZ &bull; VEGAN</text>
+          </svg>
+        `;
+      }
+      if (product.svgType === 'pouch') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full max-w-[215px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="206" rx="60" ry="7" fill="#D6CBB9" opacity="0.7" />
+            <!-- Spout Cap -->
+            <rect x="110" y="36" width="20" height="16" rx="3" fill="#231815" />
+            <rect x="104" y="50" width="32" height="6" rx="2" fill="#EDE6DA" stroke="#CFC2AE" stroke-width="0.8" />
+            <!-- Matte Cream Squeeze Pouch -->
+            <path d="M74 56H166L176 200C176 202 174 203 172 203H68C66 203 64 202 64 200L74 56Z" fill="#FAF6F0" stroke="#D2C5B3" stroke-width="1.1" />
+            <rect x="82" y="84" width="76" height="94" rx="4" fill="#F2ECE2" stroke="#E2D9CE" stroke-width="0.9" />
+            <text x="120" y="106" text-anchor="middle" font-family="Jost, sans-serif" font-size="6.2" letter-spacing="1.6" fill="#6E6259">BARK BISTRO</text>
+            <text x="120" y="127" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.6" fill="#231815">BUDDY</text>
+            <text x="120" y="139" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.6" fill="#231815">BUDDER</text>
+            <line x1="98" y1="149" x2="142" y2="149" stroke="#231815" stroke-width="0.6" />
+            <text x="120" y="163" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5" letter-spacing="1" fill="#6E6259">PUMPKIN PUP &bull; 4 OZ</text>
+          </svg>
+        `;
+      }
+      if (product.svgType === 'pods-bucket') {
+        return `
+          <svg viewBox="0 0 240 240" class="w-full h-full max-w-[215px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="206" rx="66" ry="7" fill="#D6CBB9" opacity="0.7" />
+            <!-- Refill Bucket Lid -->
+            <rect x="56" y="64" width="128" height="16" rx="4" fill="#231815" />
+            <!-- Tapered Matte Refill Tub -->
+            <path d="M62 80H178L170 202H70L62 80Z" fill="#FAF6F0" stroke="#D2C5B3" stroke-width="1.1" />
+            <rect x="78" y="102" width="84" height="78" rx="4" fill="#F2ECE2" stroke="#E2D9CE" stroke-width="0.9" />
+            <text x="120" y="122" text-anchor="middle" font-family="Jost, sans-serif" font-size="6" letter-spacing="1.5" fill="#6E6259">ECO COMPANY</text>
+            <text x="120" y="142" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.6" fill="#231815">CITRUS PODS</text>
+            <line x1="96" y1="152" x2="144" y2="152" stroke="#231815" stroke-width="0.6" />
+            <text x="120" y="166" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5" letter-spacing="1" fill="#6E6259">60 COUNT &bull; PLANT-BASED</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full max-w-[215px] mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="206" rx="44" ry="6" fill="#D6CBB9" opacity="0.7" />
+          <!-- Biodegradable Kraft Push-Up Tube -->
+          <rect x="92" y="48" width="56" height="32" rx="4" fill="#DDD2C2" stroke="#C8B9A4" stroke-width="1" />
+          <rect x="90" y="76" width="60" height="126" rx="5" fill="#EFE7DA" stroke="#C8B9A4" stroke-width="1.1" />
+          <rect x="97" y="98" width="46" height="82" rx="3" fill="#FCFBF8" stroke="#E2D9CE" stroke-width="0.8" />
+          <text x="120" y="118" text-anchor="middle" font-family="Jost, sans-serif" font-size="5" letter-spacing="1.2" fill="#6E6259">BROOKLYN MADE</text>
+          <text x="120" y="138" text-anchor="middle" font-family="Jost, sans-serif" font-size="7.2" font-weight="500" letter-spacing="1.3" fill="#231815">PEPPERMINT</text>
+          <line x1="106" y1="148" x2="134" y2="148" stroke="#231815" stroke-width="0.6" />
+          <text x="120" y="162" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="4.8" letter-spacing="0.9" fill="#6E6259">ORGANIC BALM</text>
+          <text x="120" y="172" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="4.4" letter-spacing="0.8" fill="#6E6259">PLASTIC-FREE</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // STATE & FILTERING
+    // =========================================================================
+    let activeCategory = 'All';
+    let cart = JSON.parse(localStorage.getItem('cleancutie_cart_v2') || '[]');
+    const FREE_SHIPPING_THRESHOLD = 45.0;
+
+    function saveCart() {
+      localStorage.setItem('cleancutie_cart_v2', JSON.stringify(cart));
+      updateBagUI();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-cat') === cat;
+        btn.className = isSelected
+          ? 'cat-pill rounded-full px-4 py-1.5 font-display text-[10px] uppercase tracking-micro transition-colors bg-espresso text-ivory'
+          : 'cat-pill rounded-full px-4 py-1.5 font-display text-[10px] uppercase tracking-micro transition-colors border border-oat text-espresso hover:border-espresso';
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = activeCategory === 'All'
+        ? products
+        : products.filter((p) => p.filterGroup === activeCategory);
+
+      grid.innerHTML = filtered.map((product) => {
+        const isComingSoon = product.status === 'coming_soon';
+        return `
+          <article class="flex flex-col group">
+            <!-- Warm Sand Studio Card -->
+            <div
+              onclick="openProductModal('${product.id}')"
+              class="relative aspect-square bg-sand p-8 flex items-center justify-center border border-transparent hover:border-oat transition-all cursor-pointer mb-5 overflow-hidden"
+            >
+              ${
+                isComingSoon
+                  ? `<span class="absolute top-3.5 left-3.5 rounded-full bg-ivory border border-oat px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso font-medium">Coming Soon</span>`
+                  : `<span class="absolute top-3.5 left-3.5 rounded-full bg-ivory/90 px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso font-medium">In Stock</span>`
+              }
+              <span class="absolute top-3.5 right-3.5 font-display text-[9px] uppercase tracking-micro text-taupe">${product.category}</span>
+              <div class="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
+                ${renderProductSVG(product)}
+              </div>
+              <span class="absolute bottom-3.5 font-display text-[9px] uppercase tracking-micro text-taupe opacity-0 group-hover:opacity-100 transition-opacity">
+                Quick View
+              </span>
+            </div>
+
+            <!-- Product Info -->
+            <div class="flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <p class="font-display text-[10px] uppercase tracking-micro text-taupe font-medium">${product.brand}</p>
+                <p class="text-sm font-medium text-espresso">$${product.price.toFixed(2)}</p>
+              </div>
+              <h3
+                onclick="openProductModal('${product.id}')"
+                class="font-display text-sm uppercase tracking-[0.06em] font-medium text-espresso mb-1 cursor-pointer hover:text-taupe transition-colors"
+              >
+                ${product.title}
+              </h3>
+              <p class="text-[11px] text-taupe mb-2">${product.subtitle}</p>
+              <p class="text-xs text-taupe font-light leading-relaxed mb-5 flex-1">
+                ${product.description}
+              </p>
+
+              <!-- OUAI-Style Pill Action Button -->
+              ${
+                isComingSoon
+                  ? `<button
+                      onclick="openNotifyModal('${product.title.replace(/'/g, "\\'")}')"
+                      class="w-full rounded-full bg-ivory text-espresso font-display text-[11px] uppercase tracking-micro font-medium py-3.5 border border-espresso hover:bg-espresso hover:text-ivory transition-colors"
+                    >
+                      Notify Me
+                    </button>`
+                  : `<button
+                      onclick="addToBag('${product.id}', 1)"
+                      class="w-full rounded-full bg-espresso text-ivory font-display text-[11px] uppercase tracking-micro font-medium py-3.5 hover:bg-espressoHover transition-colors"
+                    >
+                      Add to Cart &bull; $${product.price.toFixed(2)}
+                    </button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // OUAI-STYLE PRODUCT DETAIL QUICK VIEW MODAL
+    // =========================================================================
+    let modalQty = 1;
+    function openProductModal(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      modalQty = 1;
+      const isComingSoon = product.status === 'coming_soon';
+      const stripeLink = CHECKOUT_CONFIG.stripePaymentLinks[product.id];
+
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="bg-sand p-10 flex items-center justify-center min-h-[300px] border-b md:border-b-0 md:border-r border-oat">
+          ${renderProductSVG(product)}
+        </div>
+        <div class="p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <p class="font-display text-[10px] uppercase tracking-micro text-taupe mb-1.5">${product.brand} &bull; ${product.category}</p>
+            <h3 class="font-display text-2xl uppercase tracking-[0.06em] font-normal text-espresso mb-1">${product.title}</h3>
+            <p class="text-xs text-taupe mb-3">${product.subtitle}</p>
+            <div class="flex items-center gap-2 text-xs text-espresso mb-4">
+              <span aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-taupe">${product.rating} (${product.reviews} reviews)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-taupe font-light leading-relaxed mb-6">
+              ${product.description}
+            </p>
+
+            ${
+              isComingSoon
+                ? `<div class="mb-6">
+                    <span class="inline-block rounded-full bg-sand px-3 py-1 font-display text-[10px] uppercase tracking-micro text-espresso mb-4">Coming Soon &bull; $${product.price.toFixed(2)}</span>
+                    <button
+                      onclick="closeProductModal(); openNotifyModal('${product.title.replace(/'/g, "\\'")}')"
+                      class="w-full rounded-full border border-espresso text-espresso font-display text-[11px] uppercase tracking-micro font-medium py-3.5 hover:bg-espresso hover:text-ivory transition-colors"
+                    >
+                      Notify Me When Available
+                    </button>
+                  </div>`
+                : `<div class="flex items-center gap-3 mb-4">
+                    <div class="inline-flex items-center rounded-full border border-espresso/40 px-2 py-1">
+                      <button type="button" onclick="adjustModalQty(-1, ${product.price})" class="px-2.5 py-1.5 text-sm text-espresso">&minus;</button>
+                      <span id="modalQtyVal" class="px-3 text-xs font-medium text-espresso">1</span>
+                      <button type="button" onclick="adjustModalQty(1, ${product.price})" class="px-2.5 py-1.5 text-sm text-espresso">+</button>
+                    </div>
+                    <button
+                      id="modalAddBtn"
+                      onclick="addToBag('${product.id}', modalQty); closeProductModal();"
+                      class="flex-1 rounded-full bg-espresso text-ivory font-display text-[11px] uppercase tracking-micro font-medium py-3.5 hover:bg-espressoHover transition-colors"
+                    >
+                      Add to Cart &bull; $${product.price.toFixed(2)}
+                    </button>
+                  </div>
+                  ${
+                    stripeLink
+                      ? `<a href="${stripeLink}" target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-full border border-espresso text-espresso font-display text-[10px] uppercase tracking-micro font-medium py-2.5 mb-5 hover:bg-sand transition-colors">Instant Buy with Stripe</a>`
+                      : ''
+                  }`
+            }
+
+            <!-- OUAI-Style Accordions -->
+            <div class="border-t border-oat divide-y divide-oat mt-4">
+              <details open class="py-3">
+                <summary class="flex items-center justify-between cursor-pointer font-display text-[10px] uppercase tracking-micro font-medium text-espresso">
+                  <span>Key Notes</span>
+                  <span class="accordion-icon text-sm transition-transform">+</span>
+                </summary>
+                <p class="text-xs text-taupe font-light mt-2">${product.notes}</p>
+              </details>
+              <details class="py-3">
+                <summary class="flex items-center justify-between cursor-pointer font-display text-[10px] uppercase tracking-micro font-medium text-espresso">
+                  <span>How to Use</span>
+                  <span class="accordion-icon text-sm transition-transform">+</span>
+                </summary>
+                <p class="text-xs text-taupe font-light leading-relaxed mt-2">${product.howToUse}</p>
+              </details>
+              <details class="py-3">
+                <summary class="flex items-center justify-between cursor-pointer font-display text-[10px] uppercase tracking-micro font-medium text-espresso">
+                  <span>Ingredients</span>
+                  <span class="accordion-icon text-sm transition-transform">+</span>
+                </summary>
+                <p class="text-xs text-taupe font-light leading-relaxed mt-2">${product.ingredients}</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function adjustModalQty(delta, unitPrice) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modalQtyVal').textContent = modalQty;
+      document.getElementById('modalAddBtn').innerHTML = `Add to Cart &bull; $${(unitPrice * modalQty).toFixed(2)}`;
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // CART OPERATIONS
+    // =========================================================================
+    function addToBag(productId, qty = 1) {
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: productId, qty });
+      }
+      saveCart();
+      openBag();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      saveCart();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      saveCart();
+    }
+
+    function updateBagUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('bagCount').textContent = totalCount;
+      document.getElementById('drawerBagCount').textContent = totalCount;
+
+      const bagItemsEl = document.getElementById('bagItems');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        bagItemsEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <p class="font-display text-xs uppercase tracking-micro text-taupe mb-2">Your cart is empty</p>
+            <p class="text-xs text-taupe font-light">Add clean essentials from The Edit to begin.</p>
+          </div>
+        `;
+        document.getElementById('bagSubtotal').textContent = '$0.00';
+        checkoutBtn.disabled = true;
+        updateShippingBar(0);
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      let subtotal = 0;
+
+      bagItemsEl.innerHTML = cart.map((item) => {
+        const product = products.find((p) => p.id === item.id);
+        if (!product) return '';
+        const lineTotal = product.price * item.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="flex gap-4 pb-6 border-b border-oat">
+            <div class="w-20 h-20 bg-sand flex-shrink-0 p-2 flex items-center justify-center border border-oat">
+              ${renderProductSVG(product)}
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <p class="font-display text-[9px] uppercase tracking-micro text-taupe">${product.brand}</p>
+                  <button onclick="removeItem('${product.id}')" class="font-display text-[10px] text-taupe hover:text-espresso uppercase tracking-wider">Remove</button>
+                </div>
+                <p class="text-xs font-medium text-espresso mt-0.5">${product.title}</p>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex items-center rounded-full border border-oat">
+                  <button onclick="updateQty('${product.id}', -1)" class="px-2.5 py-1 text-xs text-espresso hover:bg-sand rounded-l-full">&minus;</button>
+                  <span class="px-2.5 py-1 text-xs text-espresso">${item.qty}</span>
+                  <button onclick="updateQty('${product.id}', 1)" class="px-2.5 py-1 text-xs text-espresso hover:bg-sand rounded-r-full">+</button>
+                </div>
+                <p class="text-xs font-medium text-espresso">$${lineTotal.toFixed(2)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('bagSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+      updateShippingBar(subtotal);
+    }
+
+    function updateShippingBar(subtotal) {
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('shippingBar').style.width = `${pct}%`;
+      document.getElementById('shippingText').textContent =
+        remaining === 0
+          ? 'You unlocked free US shipping!'
+          : `Add $${remaining.toFixed(2)} more for free US shipping`;
+    }
+
+    // Drawer Controls
+    function openBag() {
+      document.getElementById('bagBackdrop').classList.remove('hidden');
+      document.getElementById('bagDrawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBag() {
+      document.getElementById('bagBackdrop').classList.add('hidden');
+      document.getElementById('bagDrawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('openBagBtn').addEventListener('click', openBag);
+
+    // =========================================================================
+    // CHECKOUT HANDLER (Auto-uses Stripe Payment Links when configured)
+    // =========================================================================
+    function handleCheckout() {
+      // If cart has 1 product and its Stripe Payment Link is configured, redirect directly
+      if (cart.length === 1) {
+        const link = CHECKOUT_CONFIG.stripePaymentLinks[cart[0].id];
+        if (link) {
+          window.open(link, '_blank', 'noopener');
+          return;
+        }
+      }
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      closeBag();
+      let subtotal = 0;
+      const summaryEl = document.getElementById('checkoutSummaryItems');
+      const stripeButtons = [];
+
+      summaryEl.innerHTML = cart.map((item) => {
+        const product = products.find((p) => p.id === item.id);
+        if (!product) return '';
+        const lineTotal = product.price * item.qty;
+        subtotal += lineTotal;
+        const link = CHECKOUT_CONFIG.stripePaymentLinks[product.id];
+        if (link) {
+          stripeButtons.push({ title: product.title, qty: item.qty, link, lineTotal });
+        }
+        return `
+          <div class="flex justify-between gap-4">
+            <span class="text-espresso">${item.qty} &times; ${product.title}</span>
+            <span class="text-espresso whitespace-nowrap">$${lineTotal.toFixed(2)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 5.0;
+      document.getElementById('checkoutSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('checkoutShipping').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+      document.getElementById('checkoutTotal').textContent = `$${(subtotal + shipping).toFixed(2)}`;
+
+      const paymentBox = document.getElementById('checkoutPaymentBox');
+      if (stripeButtons.length > 0) {
+        paymentBox.innerHTML = `
+          <p class="font-display text-[11px] uppercase tracking-micro text-espresso font-medium mb-3">Complete Payment via Stripe</p>
+          <div class="space-y-2.5">
+            ${stripeButtons.map((b) => `
+              <a href="${b.link}" target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-full bg-espresso text-ivory font-display text-[10px] uppercase tracking-micro py-3 hover:bg-espressoHover transition-colors">
+                Pay for ${b.title} &bull; $${b.lineTotal.toFixed(2)}
+              </a>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        paymentBox.innerHTML = `
+          <p class="font-display text-[11px] uppercase tracking-micro text-espresso font-medium mb-1.5">Stripe Checkout Ready</p>
+          <p class="text-[11px] text-taupe font-light leading-relaxed">
+            Paste your 3 <strong>Stripe Payment Links</strong> into <code class="bg-ivory px-1 py-0.5 border border-oat">CHECKOUT_CONFIG.stripePaymentLinks</code> in <code class="bg-ivory px-1 py-0.5 border border-oat">index.html</code> to accept credit cards, Apple Pay, and shipping addresses immediately.
+          </p>
+        `;
+      }
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Notify Me Modal
+    function openNotifyModal(title) {
+      document.getElementById('notifyProductTitle').textContent = title;
+      document.getElementById('notifySuccess').classList.add('hidden');
+      document.getElementById('notifyForm').classList.remove('hidden');
+      document.getElementById('notifyEmail').value = '';
+      const modal = document.getElementById('notifyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNotifyModal() {
+      const modal = document.getElementById('notifyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('notifyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('notifyForm').classList.add('hidden');
+      document.getElementById('notifySuccess').classList.remove('hidden');
+    });
+
+    // Info Modal
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      const modal = document.getElementById('infoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('infoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('newsletterMsg').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateBagUI();
+    });
+  </script>
+</body>
+</html>

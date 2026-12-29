@@ -531,6 +531,8 @@
         howToUse: 'Glide smoothly onto lips anytime they feel dry. Keep one at your desk, one in your bag, and one on your nightstand.',
         ingredients: 'Local Pacific Northwest beeswax, organic cold-pressed extra virgin coconut oil, organic California extra virgin olive oil, pure essential oils (Lavender & Yuzu varieties). Paraben-free, gluten-free, cruelty-free.',
         notes: 'Lavender • Yuzu Citrus • Pure Unscented',
+        image: 'images/pbb-3pack.jpg',
+        imageMode: 'cutout',
         svgType: 'balm-trio',
         accentLabel: '3-PACK'
       },
@@ -549,6 +551,8 @@
         howToUse: 'Massage onto damp skin in circular motions, focusing on elbows, knees, and dry spots. Rinse thoroughly for clean, hydrated skin.',
         ingredients: 'Fine sucrose crystals, plant-derived gentle cleansers, hydrating botanical emollients, mango, pineapple & coconut fragrance. 100% vegan and cruelty-free.',
         notes: 'Mango • Pineapple • Creamy Coconut',
+        image: 'images/bb-goddess-scrub.jpg',
+        imageMode: 'cutout',
         svgType: 'scrub-jar',
         accentLabel: 'GODDESS'
       },
@@ -567,6 +571,8 @@
         howToUse: 'Squeeze directly as a training reward, spread onto a LickiMat, or fill enrichment toys for happy, healthy pups of all sizes.',
         ingredients: 'Unsalted roasted peanuts, pumpkin, cinnamon, honey. No xylitol, no palm oil, no hydrogenated oils, no added sugar or salt. Made in the USA.',
         notes: 'Peanuts • Pumpkin • Cinnamon • Honey',
+        image: 'images/bark-pumpkin-pouch.jpg',
+        imageMode: 'cutout',
         svgType: 'pouch',
         accentLabel: 'PUMPKIN PUP'
       },
@@ -585,6 +591,8 @@
         howToUse: 'Place one pod directly into your dishwasher detergent dispenser cup and run a hot wash cycle. Septic-safe and cruelty-free.',
         ingredients: 'Sodium carbonate, citric acid, sodium carbonate peroxide, plant-derived surfactants, protease enzyme, natural citrus essential oils. Phosphate-free & chlorine-free.',
         notes: 'Fresh Citrus Essential Oils',
+        image: 'images/eco-citrus-pods.jpg',
+        imageMode: 'cover',
         svgType: 'pods-bucket',
         accentLabel: '60 PODS'
       },
@@ -603,14 +611,28 @@
         howToUse: 'Gently push up from the bottom of the paper tube and apply to lips as needed for crisp, botanical hydration.',
         ingredients: 'Organic coconut oil, organic beeswax, organic shea butter, organic sunflower oil, organic peppermint essential oil. 100% natural, organic & biodegradable.',
         notes: 'Organic Peppermint • Shea Butter',
+        image: 'images/bmn-peppermint.jpg',
+        imageMode: 'cover',
         svgType: 'pushup-tube',
         accentLabel: 'PEPPERMINT'
       }
     ];
 
     // =========================================================================
-    // OUAI-INSPIRED WARM FROSTED STUDIO SVG PRODUCT ILLUSTRATIONS
+    // PRODUCT PHOTO RENDERER (with warm sand studio blending)
     // =========================================================================
+    function renderProductMedia(product, size = 'card') {
+      const isCover = product.imageMode === 'cover';
+      if (size === 'thumb') {
+        return `<img src="${product.image}" alt="${product.brand} ${product.title}" loading="lazy" class="w-full h-full ${isCover ? 'object-cover' : 'object-contain p-1 mix-blend-multiply'}" />`;
+      }
+      if (size === 'modal') {
+        return `<img src="${product.image}" alt="${product.brand} ${product.title}" class="w-full h-full ${isCover ? 'object-cover' : 'object-contain p-8 max-h-[380px] mix-blend-multiply'}" />`;
+      }
+      return `<img src="${product.image}" alt="${product.brand} ${product.title}" loading="lazy" class="w-full h-full transition-transform duration-300 group-hover:scale-[1.04] ${isCover ? 'object-cover' : 'object-contain p-8 mix-blend-multiply'}" />`;
+    }
+
+    // Legacy SVG fallback kept for reference
     function renderProductSVG(product) {
       if (product.svgType === 'balm-trio') {
         return `
@@ -740,18 +762,16 @@
             <!-- Warm Sand Studio Card -->
             <div
               onclick="openProductModal('${product.id}')"
-              class="relative aspect-square bg-sand p-8 flex items-center justify-center border border-transparent hover:border-oat transition-all cursor-pointer mb-5 overflow-hidden"
+              class="relative aspect-square bg-sand flex items-center justify-center border border-transparent hover:border-oat transition-all cursor-pointer mb-5 overflow-hidden"
             >
               ${
                 isComingSoon
-                  ? `<span class="absolute top-3.5 left-3.5 rounded-full bg-ivory border border-oat px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso font-medium">Coming Soon</span>`
-                  : `<span class="absolute top-3.5 left-3.5 rounded-full bg-ivory/90 px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso font-medium">In Stock</span>`
+                  ? `<span class="absolute top-3.5 left-3.5 z-10 rounded-full bg-ivory/95 border border-oat px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso font-medium">Coming Soon</span>`
+                  : `<span class="absolute top-3.5 left-3.5 z-10 rounded-full bg-ivory/95 px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso font-medium">In Stock</span>`
               }
-              <span class="absolute top-3.5 right-3.5 font-display text-[9px] uppercase tracking-micro text-taupe">${product.category}</span>
-              <div class="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
-                ${renderProductSVG(product)}
-              </div>
-              <span class="absolute bottom-3.5 font-display text-[9px] uppercase tracking-micro text-taupe opacity-0 group-hover:opacity-100 transition-opacity">
+              <span class="absolute top-3.5 right-3.5 z-10 rounded-full bg-ivory/85 backdrop-blur-[2px] px-2.5 py-1 font-display text-[9px] uppercase tracking-micro text-taupe">${product.category}</span>
+              ${renderProductMedia(product, 'card')}
+              <span class="absolute bottom-3.5 z-10 rounded-full bg-ivory/90 px-3 py-1 font-display text-[9px] uppercase tracking-micro text-espresso opacity-0 group-hover:opacity-100 transition-opacity">
                 Quick View
               </span>
             </div>
@@ -807,8 +827,8 @@
       const stripeLink = CHECKOUT_CONFIG.stripePaymentLinks[product.id];
 
       document.getElementById('productModalContent').innerHTML = `
-        <div class="bg-sand p-10 flex items-center justify-center min-h-[300px] border-b md:border-b-0 md:border-r border-oat">
-          ${renderProductSVG(product)}
+        <div class="bg-sand flex items-center justify-center min-h-[320px] border-b md:border-b-0 md:border-r border-oat overflow-hidden">
+          ${renderProductMedia(product, 'modal')}
         </div>
         <div class="p-7 sm:p-9 flex flex-col justify-between">
           <div>
@@ -962,8 +982,8 @@
         subtotal += lineTotal;
         return `
           <div class="flex gap-4 pb-6 border-b border-oat">
-            <div class="w-20 h-20 bg-sand flex-shrink-0 p-2 flex items-center justify-center border border-oat">
-              ${renderProductSVG(product)}
+            <div class="w-20 h-20 bg-sand flex-shrink-0 flex items-center justify-center border border-oat overflow-hidden">
+              ${renderProductMedia(product, 'thumb')}
             </div>
             <div class="flex-1 flex flex-col justify-between">
               <div>

@@ -503,9 +503,9 @@
     // to live Stripe Checkout (cards, Apple Pay, shipping address, tax).
     const CHECKOUT_CONFIG = {
       stripePaymentLinks: {
-        'pbb-3pack': '',          // e.g. 'https://buy.stripe.com/...'
-        'bb-goddess-scrub': '',   // e.g. 'https://buy.stripe.com/...'
-        'bark-pumpkin-pouch': '', // e.g. 'https://buy.stripe.com/...'
+        'pbb-3pack': 'https://buy.stripe.com/test_5kQ5kCdAS5eI3jD1pod7q03',
+        'bb-goddess-scrub': 'https://buy.stripe.com/test_aFadR8eEW8qU5rL3xwd7q04',
+        'bark-pumpkin-pouch': 'https://buy.stripe.com/test_fZu14m8gygXq2fzecad7q05',
       },
       // Optional: For a single multi-item checkout across brands, add your
       // Snipcart Public API Key here and include the Snipcart script.
@@ -1167,6 +1167,16 @@
 
     // Initialize Page
     window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('order') === 'confirmed') {
+        cart = [];
+        localStorage.removeItem('cleancutie_cart_v2');
+        openInfoModal(
+          'Order Confirmed',
+          'Thank you for shopping with CleanCutie! Your Stripe receipt is on its way to your email, and we will send tracking details as soon as your order ships.'
+        );
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
       renderProducts();
       updateBagUI();
     });

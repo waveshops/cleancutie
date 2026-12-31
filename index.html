@@ -1127,8 +1127,49 @@
       modal.classList.remove('flex');
     }
 
+    // Subscriber Capture (Google Form -> Google Sheet + Email via FormSubmit)
+    const SUBSCRIBER_FORM = {
+      googleFormAction: 'https://docs.google.com/forms/d/e/1FAIpQLSc7Q_W8ljDwU3nAmIaWhaV71RYTW7ogWWyVVf1KJQYbM965tQ/formResponse',
+      emailEntry: 'entry.480222578',
+      sourceEntry: 'entry.25640707',
+      productEntry: 'entry.2017459433',
+      notifyEmailEndpoint: 'https://formsubmit.co/ajax/galarona2000@gmail.com',
+    };
+
+    function submitSubscriber(email, source, product) {
+      const cleanEmail = (email || '').trim();
+      if (!cleanEmail) return;
+
+      // 1. Save row to Google Form (linked to Google Sheet)
+      const gfBody = new URLSearchParams();
+      gfBody.append(SUBSCRIBER_FORM.emailEntry, cleanEmail);
+      gfBody.append(SUBSCRIBER_FORM.sourceEntry, source);
+      gfBody.append(SUBSCRIBER_FORM.productEntry, product || 'Newsletter');
+      fetch(SUBSCRIBER_FORM.googleFormAction, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: gfBody.toString(),
+      }).catch(() => {});
+
+      // 2. Email notification to galarona2000@gmail.com
+      fetch(SUBSCRIBER_FORM.notifyEmailEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `CleanCutie.com ${source}: ${cleanEmail}`,
+          email: cleanEmail,
+          source: source,
+          product: product || 'Newsletter',
+        }),
+      }).catch(() => {});
+    }
+
     document.getElementById('notifyForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      const email = document.getElementById('notifyEmail').value;
+      const productTitle = document.getElementById('notifyProductTitle').textContent;
+      submitSubscriber(email, 'Notify Me Waitlist', productTitle);
       document.getElementById('notifyForm').classList.add('hidden');
       document.getElementById('notifySuccess').classList.remove('hidden');
     });
@@ -1151,6 +1192,8 @@
     // Newsletter Form
     document.getElementById('newsletterForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      const input = e.target.querySelector('input[type="email"]');
+      submitSubscriber(input ? input.value : '', 'Newsletter Join', 'Newsletter');
       document.getElementById('newsletterMsg').classList.remove('hidden');
       e.target.reset();
     });
